@@ -1,0 +1,289 @@
+.syllabus-section {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 24px 0 0;
+}
+
+.syllabus-card {
+  width: 100%;
+  background-color: #f4cb00;
+  border-radius: 44px 44px 0 0;
+  padding: 68px 28px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.syllabus-header {
+  max-width: 640px;
+}
+
+.syllabus-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #0b0b0b;
+}
+
+.syllabus-subtitle {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #1f1f1f;
+  font-weight: 400;
+}
+
+/* Grokipedia 3D WebGL Shelf Integration */
+.syllabus-shelf {
+  --border-l1: rgba(0, 0, 0, 0.14);
+  --border-l2: rgba(0, 0, 0, 0.22);
+  --surface-l1: rgba(0, 0, 0, 0.05);
+  --surface-l2: rgba(0, 0, 0, 0.09);
+  --fg-primary: 0 0% 7%;
+  --fg-secondary: 0 0% 22%;
+  width: 100%;
+  max-width: 1080px;
+  margin-top: 12px;
+}
+
+.syllabus-shelf .shelf-viewport {
+  position: relative;
+  margin-top: 8px;
+  isolation: isolate;
+}
+
+.syllabus-shelf .shelf-wrap {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 58px 0 24px;
+  touch-action: pan-x pan-y;
+}
+
+.syllabus-shelf .shelf-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.syllabus-shelf .shelf-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  height: 292px;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 24px;
+  list-style: none;
+}
+
+.syllabus-shelf .shelf-item {
+  flex: none;
+  width: var(--d);
+  height: var(--h);
+}
+
+.syllabus-shelf .shelf-link {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  outline: none;
+}
+
+.syllabus-shelf .shelf-spine {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 6px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow:
+    inset 1px 0 1px #ffffff22,
+    inset -2px 0 2px #00000030,
+    1px 2px 3px #00000018;
+}
+
+.syllabus-shelf .shelf-spine-title {
+  writing-mode: vertical-rl;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-height: calc(100% - 16px);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.syllabus-shelf .shelf-plank {
+  display: none;
+}
+
+.syllabus-shelf .shelf-gl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.syllabus-shelf[data-gl='1'] .shelf-spine {
+  visibility: hidden;
+}
+
+.syllabus-shelf[data-gl='1'] .shelf-item {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.syllabus-shelf .shelf-label {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-top: 8px;
+}
+
+.syllabus-shelf .shelf-label-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 24px;
+}
+
+.syllabus-shelf .shelf-label-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 10px;
+  row-gap: 6px;
+}
+
+.syllabus-shelf .shelf-label-stage > .shelf-label-copy:first-child {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.syllabus-shelf .shelf-label[data-on='1'] .shelf-label-stage > .shelf-label-copy:first-child {
+  opacity: 1;
+  visibility: visible;
+}
+
+.syllabus-shelf .shelf-label-outgoing,
+.syllabus-shelf .shelf-label-measure {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.syllabus-shelf .shelf-label-measure {
+  visibility: hidden;
+}
+
+.syllabus-shelf .shelf-label-rank {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.syllabus-shelf .shelf-label-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.15;
+  color: #111111;
+}
+
+.syllabus-shelf .shelf-label-actions {
+  position: absolute;
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(-3px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease-out, transform 0.18s ease-out, visibility 0s linear 0.18s;
+}
+
+.syllabus-shelf .shelf-label[data-selected='1'] .shelf-label-actions {
+  position: static;
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.syllabus-shelf .shelf-label-cta,
+.syllabus-shelf .shelf-return {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.syllabus-shelf .shelf-return {
+  padding-left: 12px;
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.syllabus-footer {
+  margin-top: 20px;
+}
+
+.syllabus-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #faf0be;
+  color: #141414;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 13px 24px;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(0, 0, 0, 0.38);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.syllabus-cta:hover {
+  background-color: #fff6cf;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .syllabus-card {
+    border-radius: 32px 32px 0 0;
+    padding: 52px 16px 56px;
+  }
+
+  .syllabus-shelf .shelf-row {
+    justify-content: flex-start;
+  }
+}
