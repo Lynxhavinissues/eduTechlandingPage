@@ -1,9 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Navbar from './Navbar'
 import SpinningCardRing from './SpinningCardRing'
+import GetStartedModal from './GetStartedModal'
 import './HeroSection.css'
 
 export default function HeroSection() {
+  const [showEnrollModal, setShowEnrollModal] = useState(false)
+
   return (
     <section className="hero-section">
       <Navbar />
@@ -14,9 +17,13 @@ export default function HeroSection() {
         <p className="hero-description">
           Develop the technical depth, engineering mindset, and practical expertise to create intelligent products from the ground up.
         </p>
-        <a href="#stages" className="hero-cta-btn">
+        <button
+          type="button"
+          className="hero-cta-btn"
+          onClick={() => setShowEnrollModal(true)}
+        >
           Get Started
-        </a>
+        </button>
       </div>
 
       <div className="hero-stage">
@@ -86,6 +93,10 @@ export default function HeroSection() {
         {/* Continuous 3D spinning cylindrical card ring (back + front layers) */}
         <SpinningCardRing />
       </div>
+
+      {showEnrollModal && (
+        <GetStartedModal onClose={() => setShowEnrollModal(false)} />
+      )}
     </section>
   )
 }
