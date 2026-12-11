@@ -165,7 +165,7 @@ export default function FooterSection() {
         <div className="kf-footer-bottom">
           <p className="kf-footer-copy">© 2026 Kodefaber All rights reserved.</p>
           <div className="kf-footer-legal">
-            <a href="#privacy">Privacy</a>
+            <a href="/privacy-policy">Privacy &amp; Policy</a>
             <a href="#terms">Terms</a>
             <a href="#cookies">Cookies</a>
           </div>

@@ -8,11 +8,17 @@ import FooterSection from './components/FooterSection'
 import CursorBot from './components/CursorBot'
 
 const LandingPageForAds = lazy(() => import('./pages/LandingPageForAds'))
+const SkillAcrossLandingPageAd = lazy(() => import('./pages/SkillAcrossLandingPageAd'))
 const LandingPage2forAds = lazy(() => import('./pages/LandingPage2forAds'))
 const KodeFaber2ndAd = lazy(() => import('./pages/KodeFaber2ndAd'))
+import LegalInfo from './pages/LegalInfo'
 
 function isLandingPageRoute(pathname) {
   return pathname.replace(/\/+$/, '').toLowerCase() === '/landingpageforads'
+}
+
+function isSkillAcrossLandingPageAdRoute(pathname) {
+  return pathname.replace(/\/+$/, '').toLowerCase() === '/skillacrosslandingpagead'
 }
 
 function isLandingPage2Route(pathname) {
@@ -21,6 +27,11 @@ function isLandingPage2Route(pathname) {
 
 function isKodeFaber2ndAdRoute(pathname) {
   return pathname.replace(/\/+$/, '').toLowerCase() === '/kodefaber2ndad'
+}
+
+function isPrivacyPolicyRoute(pathname) {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase()
+  return normalized === '/privacy-policy' || normalized === '/privacypolicy'
 }
 
 export default function App() {
@@ -40,6 +51,14 @@ export default function App() {
     )
   }
 
+  if (isSkillAcrossLandingPageAdRoute(pathname)) {
+    return (
+      <Suspense fallback={null}>
+        <SkillAcrossLandingPageAd />
+      </Suspense>
+    )
+  }
+
   if (isLandingPage2Route(pathname)) {
     return (
       <Suspense fallback={null}>
@@ -54,6 +73,10 @@ export default function App() {
         <KodeFaber2ndAd />
       </Suspense>
     )
+  }
+
+  if (isPrivacyPolicyRoute(pathname)) {
+    return <LegalInfo />
   }
 
   return (

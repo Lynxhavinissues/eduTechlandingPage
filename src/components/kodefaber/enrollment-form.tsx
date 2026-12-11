@@ -77,6 +77,13 @@ export function EnrollmentForm({ endpoint: endpointProp }: { endpoint?: string }
         }
       }
 
+      const link = document.createElement("a");
+      link.href = "/assets/Gen%20AI%20Cohort%20Syllabus.pdf";
+      link.download = "Gen AI Cohort Syllabus.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
       setSubmitted(true);
     } catch (err) {
       setError(

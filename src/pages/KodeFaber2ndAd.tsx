@@ -451,6 +451,14 @@ export default function LandingPage2forAds() {
               </article>
             ))}
           </div>
+          <div style={{ marginTop: "32px", display: "flex", justifyContent: "flex-start" }}>
+            <Button variant="premium" size="hero" asChild>
+              <a href="#enroll">
+                Download Syllabus
+                <ArrowRight size={15} />
+              </a>
+            </Button>
+          </div>
         </section>
         <section id="platform" className="section-band">
           <div className="site-wrap section-inner">
